@@ -1,5 +1,5 @@
-# Reproducible build: pinned base tag + exact pinned dependencies (no resolver, --no-deps).
-FROM python:3.13-slim-bookworm
+# Reproducible build: immutable base image digest + exact pinned dependencies.
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
