@@ -1,0 +1,8 @@
+# Runtime + test dependencies, fully pinned (direct and transitive).
+# Generated with `pip freeze` in a clean venv; reproduce with: pip install --no-deps -r requirements.txt
+iniconfig==2.3.1
+numpy==2.5.3
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.1.1

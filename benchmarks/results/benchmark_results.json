@@ -1,0 +1,139 @@
+{
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cores": 2,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "os": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "threads_used": 1,
+    "date_run": "2026-12-05",
+    "mode": "full",
+    "data": "synthetic seeded portfolios from yubi_bond.generate (mixed daycounts, freqs 1-12, coupons 0-14%, maturities 1-30y, ~50% price->yield / 50% yield->price)"
+  },
+  "accuracy": {
+    "price_cases": 3000,
+    "max_rel_price_error_vs_decimal60": 2.4663953655327066e-14,
+    "mean_rel_price_error": 9.099952471797553e-16,
+    "yield_cases": 60,
+    "max_abs_yield_error_vs_decimal60": 9.409101102419992e-14
+  },
+  "throughput": [
+    {
+      "bonds": 10000,
+      "cashflows": 205752,
+      "avg_cashflows_per_bond": 20.5752,
+      "schedule_build": {
+        "median_s": 0.2926433420000194,
+        "min_s": 0.21185755200002632,
+        "max_s": 0.3763082180000197,
+        "runs": 5
+      },
+      "batch_assembly": {
+        "median_s": 0.021451393000006647,
+        "min_s": 0.011008430000003955,
+        "max_s": 0.025874240000007376,
+        "runs": 5
+      },
+      "price_solve_risk": {
+        "median_s": 0.04340114199999334,
+        "min_s": 0.029531454999982998,
+        "max_s": 0.04976310199998579,
+        "runs": 5
+      },
+      "end_to_end_price_trades": {
+        "median_s": 0.32774510600000895,
+        "min_s": 0.3242951060000223,
+        "max_s": 0.4675630510000133,
+        "runs": 5
+      },
+      "end_to_end_bonds_per_sec_median": 30511.515860742486,
+      "peak_rss_mb_so_far": 116.90625
+    },
+    {
+      "bonds": 100000,
+      "cashflows": 2026127,
+      "avg_cashflows_per_bond": 20.26127,
+      "schedule_build": {
+        "median_s": 2.9061594020000143,
+        "min_s": 2.27635157200001,
+        "max_s": 3.130511943999977,
+        "runs": 5
+      },
+      "batch_assembly": {
+        "median_s": 0.1398802290000276,
+        "min_s": 0.12999518399999488,
+        "max_s": 0.4487546490000227,
+        "runs": 5
+      },
+      "price_solve_risk": {
+        "median_s": 0.3784448679999741,
+        "min_s": 0.35870238799998333,
+        "max_s": 1.07459529099998,
+        "runs": 5
+      },
+      "end_to_end_price_trades": {
+        "median_s": 3.9079631370000243,
+        "min_s": 3.2916907879999826,
+        "max_s": 4.707807908000007,
+        "runs": 5
+      },
+      "end_to_end_bonds_per_sec_median": 25588.777707039917,
+      "peak_rss_mb_so_far": 778.5234375
+    },
+    {
+      "bonds": 250000,
+      "cashflows": 5102219,
+      "avg_cashflows_per_bond": 20.408876,
+      "schedule_build": {
+        "median_s": 6.113009870999974,
+        "min_s": 5.492642692000004,
+        "max_s": 8.994006950000028,
+        "runs": 3
+      },
+      "batch_assembly": {
+        "median_s": 0.755833430999985,
+        "min_s": 0.4710888710000063,
+        "max_s": 0.8985473580000303,
+        "runs": 3
+      },
+      "price_solve_risk": {
+        "median_s": 1.9288782500000252,
+        "min_s": 1.4788503159999777,
+        "max_s": 2.5442994169999906,
+        "runs": 3
+      },
+      "end_to_end_price_trades": {
+        "median_s": 10.221620954999992,
+        "min_s": 9.441837357999987,
+        "max_s": 10.868081292999989,
+        "runs": 3
+      },
+      "end_to_end_bonds_per_sec_median": 24457.96034705341,
+      "peak_rss_mb_so_far": 1728.48046875
+    }
+  ],
+  "latency": {
+    "single_trade_end_to_end_us": {
+      "calls": 5000,
+      "p50": 151.77400001675778,
+      "p95": 335.2150000068832,
+      "p99": 503.33699999782766,
+      "max": 2386.2819999749263
+    },
+    "kernel_price_pass_ms": {
+      "bonds": 100000,
+      "cashflows": 2006497,
+      "p50": 40.26955799997722,
+      "p95": 43.32458900000802,
+      "p99": 74.55305000002,
+      "bonds_per_sec_p50": 2483265.3986432273
+    }
+  },
+  "baseline": {
+    "bonds": 20000,
+    "python_loop_solve_s": 0.3070484690000512,
+    "vectorised_solve_s": 0.05984942400004911,
+    "speedup_x": 5.130349608708001,
+    "max_abs_yield_difference_between_implementations": 5.838732275442737e-14
+  }
+}
